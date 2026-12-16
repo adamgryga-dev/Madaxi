@@ -158,6 +158,17 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     private boolean isPerformingAcrobatic = false;
     private String acrobaticType = "";
 
+    // Flight Input (client-side sync)
+    private boolean flightInputForward = false;
+    private boolean flightInputBackward = false;
+    private boolean flightInputLeft = false;
+    private boolean flightInputRight = false;
+    private boolean flightInputUp = false;
+    private boolean flightInputDown = false;
+    private boolean flightInputBoost = false;
+    private Vec3 flightVelocity = Vec3.ZERO;
+    private int flightMode = 0; // 0=grounded, 1=flying, 2=hovering, 3=super_boost
+
     public SupermanData() {
         // Initialize arrays
         for (int i = 0; i < PowerType.values().length; i++) {
