@@ -15,6 +15,7 @@ import com.madaxi.superman.common.power.PowerManager;
 import com.madaxi.superman.common.flight.FlightController;
 import com.madaxi.superman.common.cinematic.CinematicCameraController;
 import com.madaxi.superman.common.origin.OriginStoryManager;
+import com.madaxi.superman.common.capability.SupermanCapabilities;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;

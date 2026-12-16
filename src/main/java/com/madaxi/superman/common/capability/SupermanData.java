@@ -79,6 +79,7 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     private int superBoostPhase = 0;
     private float superBoostPhaseProgress = 0.0f;
     private boolean superBoostCinematic = false;
+    private int superBoostCinematicTimer = 0;
 
     // Solar Charging
     private boolean isSolarCharging = false;
@@ -121,6 +122,11 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     // Cloud Sitting
     private boolean isCloudSitting = false;
     private net.minecraft.core.BlockPos cloudSitPos = null;
+
+    // Levitation
+    private boolean isLevitating = false;
+    private int levitationTimer = 0;
+    private float levitationHeight = 0.0f;
 
     // Cinematic
     private boolean inCinematic = false;
@@ -235,6 +241,8 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     public void setSuperBoostPhaseProgress(float progress) { this.superBoostPhaseProgress = progress; }
     public boolean isSuperBoostCinematic() { return superBoostCinematic; }
     public void setSuperBoostCinematic(boolean cinematic) { this.superBoostCinematic = cinematic; }
+    public int getSuperBoostCinematicTimer() { return superBoostCinematicTimer; }
+    public void setSuperBoostCinematicTimer(int timer) { this.superBoostCinematicTimer = timer; }
 
     // Solar Charging
     public boolean isSolarCharging() { return isSolarCharging; }
@@ -300,6 +308,14 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     public void setCloudSitting(boolean sitting) { this.isCloudSitting = sitting; }
     public net.minecraft.core.BlockPos getCloudSitPos() { return cloudSitPos; }
     public void setCloudSitPos(net.minecraft.core.BlockPos pos) { this.cloudSitPos = pos; }
+
+    // Levitation
+    public boolean isLevitating() { return isLevitating; }
+    public void setLevitating(boolean levitating) { this.isLevitating = levitating; }
+    public int getLevitationTimer() { return levitationTimer; }
+    public void setLevitationTimer(int timer) { this.levitationTimer = timer; }
+    public float getLevitationHeight() { return levitationHeight; }
+    public void setLevitationHeight(float height) { this.levitationHeight = height; }
 
     // Cinematic
     public boolean isInCinematic() { return inCinematic; }
@@ -381,6 +397,7 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         tag.putInt("superBoostPhase", superBoostPhase);
         tag.putFloat("superBoostPhaseProgress", superBoostPhaseProgress);
         tag.putBoolean("superBoostCinematic", superBoostCinematic);
+        tag.putInt("superBoostCinematicTimer", superBoostCinematicTimer);
 
         tag.putBoolean("solarCharging", isSolarCharging);
         tag.putFloat("solarCharge", solarCharge);
@@ -417,6 +434,9 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         if (cloudSitPos != null) {
             tag.putLong("cloudSitPos", cloudSitPos.asLong());
         }
+        tag.putBoolean("levitating", isLevitating);
+        tag.putInt("levitationTimer", levitationTimer);
+        tag.putFloat("levitationHeight", levitationHeight);
 
         tag.putBoolean("inCinematic", inCinematic);
         tag.putInt("cinematicTimer", cinematicTimer);
@@ -486,6 +506,7 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         superBoostPhase = tag.getInt("superBoostPhase");
         superBoostPhaseProgress = tag.getFloat("superBoostPhaseProgress");
         superBoostCinematic = tag.getBoolean("superBoostCinematic");
+        superBoostCinematicTimer = tag.getInt("superBoostCinematicTimer");
 
         isSolarCharging = tag.getBoolean("solarCharging");
         solarCharge = tag.getFloat("solarCharge");
@@ -522,6 +543,9 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         if (tag.contains("cloudSitPos")) {
             cloudSitPos = net.minecraft.core.BlockPos.of(tag.getLong("cloudSitPos"));
         }
+        isLevitating = tag.getBoolean("levitating");
+        levitationTimer = tag.getInt("levitationTimer");
+        levitationHeight = tag.getFloat("levitationHeight");
 
         inCinematic = tag.getBoolean("inCinematic");
         cinematicTimer = tag.getInt("cinematicTimer");

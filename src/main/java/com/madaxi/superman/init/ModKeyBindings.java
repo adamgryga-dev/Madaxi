@@ -11,6 +11,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod.EventBusSubscriber(modid = SupermanMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModKeyBindings {
     public static KeyMapping FLIGHT_KEY;
+    public static KeyMapping FLIGHT_TOGGLE;
     public static KeyMapping SUPER_BOOST_KEY;
     public static KeyMapping SOLAR_CHARGE_KEY;
     public static KeyMapping HEAT_VISION_KEY;
@@ -30,6 +31,7 @@ public class ModKeyBindings {
 
     public static void register() {
         FLIGHT_KEY = new KeyMapping("key.superman.flight", KeyConflictContext.IN_GAME, GLFW.GLFW_KEY_F, "key.categories.superman");
+        FLIGHT_TOGGLE = new KeyMapping("key.superman.flight_toggle", KeyConflictContext.IN_GAME, GLFW.GLFW_KEY_F, "key.categories.superman");
         SUPER_BOOST_KEY = new KeyMapping("key.superman.super_boost", KeyConflictContext.IN_GAME, GLFW.GLFW_KEY_LEFT_SHIFT, "key.categories.superman");
         SOLAR_CHARGE_KEY = new KeyMapping("key.superman.solar_charge", KeyConflictContext.IN_GAME, GLFW.GLFW_KEY_C, "key.categories.superman");
         HEAT_VISION_KEY = new KeyMapping("key.superman.heat_vision", KeyConflictContext.IN_GAME, GLFW.GLFW_KEY_H, "key.categories.superman");
@@ -52,6 +54,7 @@ public class ModKeyBindings {
     public static void onKeyMappingRegister(RegisterKeyMappingsEvent event) {
         register();
         event.register(FLIGHT_KEY);
+        event.register(FLIGHT_TOGGLE);
         event.register(SUPER_BOOST_KEY);
         event.register(SOLAR_CHARGE_KEY);
         event.register(HEAT_VISION_KEY);

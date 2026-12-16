@@ -28,6 +28,14 @@ public class ModNetworking {
         registerPacket(ClientVoiceChatPacket.class, ClientVoiceChatPacket::encode, ClientVoiceChatPacket::decode, ClientVoiceChatPacket::handle);
         registerPacket(ClientCloudSitPacket.class, ClientCloudSitPacket::encode, ClientCloudSitPacket::decode, ClientCloudSitPacket::handle);
         registerPacket(ClientOriginStoryProgressPacket.class, ClientOriginStoryProgressPacket::encode, ClientOriginStoryProgressPacket::decode, ClientOriginStoryProgressPacket::handle);
+        registerPacket(ClientSuperBoostPacket.class, ClientSuperBoostPacket::encode, ClientSuperBoostPacket::decode, ClientSuperBoostPacket::handle);
+        registerPacket(ClientSolarChargePacket.class, ClientSolarChargePacket::encode, ClientSolarChargePacket::decode, ClientSolarChargePacket::handle);
+        registerPacket(ClientRescueMissionPacket.class, ClientRescueMissionPacket::encode, ClientRescueMissionPacket::decode, ClientRescueMissionPacket::handle);
+        registerPacket(ClientCinematicCameraPacket.class, ClientCinematicCameraPacket::encode, ClientCinematicCameraPacket::decode, ClientCinematicCameraPacket::handle);
+        registerPacket(ClientNPCInteractionPacket.class, ClientNPCInteractionPacket::encode, ClientNPCInteractionPacket::decode, ClientNPCInteractionPacket::handle);
+        registerPacket(ClientOriginStoryPacket.class, ClientOriginStoryPacket::encode, ClientOriginStoryPacket::decode, ClientOriginStoryPacket::handle);
+        registerPacket(ClientFlightStatePacket.class, ClientFlightStatePacket::encode, ClientFlightStatePacket::decode, ClientFlightStatePacket::handle);
+        registerPacket(ClientPowerStatePacket.class, ClientPowerStatePacket::encode, ClientPowerStatePacket::decode, ClientPowerStatePacket::handle);
 
         // Server -> Client
         registerPacket(ServerFlightStatePacket.class, ServerFlightStatePacket::encode, ServerFlightStatePacket::decode, ServerFlightStatePacket::handle);

@@ -19,6 +19,12 @@ public class ModSounds {
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "flight_super_boost")));
     public static final RegistryObject<SoundEvent> FLIGHT_WIND = SOUNDS.register("flight_wind",
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "flight_wind")));
+    public static final RegistryObject<SoundEvent> SUPER_BOOST_CHARGE = SOUNDS.register("super_boost_charge",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "super_boost_charge")));
+    public static final RegistryObject<SoundEvent> SUPER_BOOST_PHASE_TRANSITION = SOUNDS.register("super_boost_phase_transition",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "super_boost_phase_transition")));
+    public static final RegistryObject<SoundEvent> SUPER_BOOST_RELEASE = SOUNDS.register("super_boost_release",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "super_boost_release")));
 
     // Powers
     public static final RegistryObject<SoundEvent> HEAT_VISION = SOUNDS.register("heat_vision",

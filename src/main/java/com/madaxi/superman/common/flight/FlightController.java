@@ -46,6 +46,13 @@ public class FlightController {
     private static int superBoostTimer = 0;
     private static final int[] PHASE_DURATIONS = {20, 20, 15, 5}; // Phase 1-4 in ticks (Phase 5 is cinematic)
     private static final int CINEMATIC_DURATION = 40; // 2 seconds = 40 ticks
+    
+    // Cinematic camera fields
+    private static boolean cinematicCameraActive = false;
+    private static Vec3 cinematicCameraPos = Vec3.ZERO;
+    private static Vec3 cinematicTargetPos = Vec3.ZERO;
+    private static float cinematicYaw = 0;
+    private static float cinematicPitch = 0
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
