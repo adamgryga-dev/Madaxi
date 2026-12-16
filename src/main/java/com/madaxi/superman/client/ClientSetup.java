@@ -1,7 +1,10 @@
 package com.madaxi.superman.client;
 
+import com.madaxi.superman.SupermanMod;
 import com.madaxi.superman.client.model.SupermanModel;
 import com.madaxi.superman.client.renderer.SupermanRenderer;
+import com.madaxi.superman.common.capability.SupermanCapabilities;
+import com.madaxi.superman.common.capability.SupermanData;
 import com.madaxi.superman.init.ModDimensions;
 import com.madaxi.superman.init.ModEntities;
 import com.madaxi.superman.init.ModKeyBindings;
@@ -68,6 +71,23 @@ public class ClientSetup {
                 event.setCanceled(true);
                 renderSupermanPlayer(event, player, data);
             }
+        });
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+        
+        Minecraft mc = Minecraft.getInstance();
+        net.minecraft.client.player.LocalPlayer player = mc.player;
+        if (player == null) return;
+        
+        player.getCapability(SupermanCapabilities.SUPERMAN_DATA).ifPresent(data -> {
+            // Update cinematic camera
+            com.madaxi.superman.client.CinematicCamera.onClientTick();
+            
+            // Update flight controller
+            com.madaxi.superman.common.flight.FlightController.onClientTick(event);
         });
     }
 

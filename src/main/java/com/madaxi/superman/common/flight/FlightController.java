@@ -15,12 +15,15 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.sounds.SoundSource;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.FriendlyByteBuf;
 
 @Mod.EventBusSubscriber(modid = SupermanMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class FlightController {
@@ -52,7 +55,8 @@ public class FlightController {
     private static Vec3 cinematicCameraPos = Vec3.ZERO;
     private static Vec3 cinematicTargetPos = Vec3.ZERO;
     private static float cinematicYaw = 0;
-    private static float cinematicPitch = 0
+    private static float cinematicPitch = 0;
+    private static Vec3 lastMoveInput = Vec3.ZERO;
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -90,6 +94,7 @@ public class FlightController {
         
         // Send flight input to server
         Vec3 moveInput = calculateMoveInput(forwardPressed, backPressed, leftPressed, rightPressed, jumpPressed, sprintPressed);
+        lastMoveInput = moveInput;
         ModNetworking.sendToServer(new ClientFlightInputPacket(moveInput, jumpPressed, sprintPressed, currentState));
     }
 
@@ -363,6 +368,16 @@ public class FlightController {
         // Handled by CinematicCamera class via events
     }
 
+    // Server-side flight input handling
+    public static void handleFlightInput(ServerPlayer player, ClientFlightInputPacket packet) {
+        player.getCapability(SupermanCapabilities.SUPERMAN_DATA).ifPresent(data -> {
+            // Update flight state on server
+            data.setFlightYaw(packet.yaw);
+            data.setFlightPitch(packet.pitch);
+            // Server-side physics would go here
+        });
+    }
+
     private static void spawnBoostParticles(LocalPlayer player) {
         // Spawn speed lines, energy particles, etc.
         Level level = player.level();
@@ -377,8 +392,7 @@ public class FlightController {
     }
 
     private static Vec3 getLastMoveInput() {
-        // This would be stored from the input handling
-        return Vec3.ZERO;
+        return lastMoveInput;
     }
 
     public static FlightState getCurrentState() {

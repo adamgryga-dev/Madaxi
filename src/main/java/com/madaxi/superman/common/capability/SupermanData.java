@@ -80,6 +80,8 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     private float superBoostPhaseProgress = 0.0f;
     private boolean superBoostCinematic = false;
     private int superBoostCinematicTimer = 0;
+    private boolean superBoostCharging = false;
+    private long superBoostChargeStart = 0;
 
     // Solar Charging
     private boolean isSolarCharging = false;
@@ -243,6 +245,10 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     public void setSuperBoostCinematic(boolean cinematic) { this.superBoostCinematic = cinematic; }
     public int getSuperBoostCinematicTimer() { return superBoostCinematicTimer; }
     public void setSuperBoostCinematicTimer(int timer) { this.superBoostCinematicTimer = timer; }
+    public boolean isSuperBoostCharging() { return superBoostCharging; }
+    public void setSuperBoostCharging(boolean charging) { this.superBoostCharging = charging; }
+    public long getSuperBoostChargeStart() { return superBoostChargeStart; }
+    public void setSuperBoostChargeStart(long time) { this.superBoostChargeStart = time; }
 
     // Solar Charging
     public boolean isSolarCharging() { return isSolarCharging; }
@@ -398,6 +404,8 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         tag.putFloat("superBoostPhaseProgress", superBoostPhaseProgress);
         tag.putBoolean("superBoostCinematic", superBoostCinematic);
         tag.putInt("superBoostCinematicTimer", superBoostCinematicTimer);
+        tag.putBoolean("superBoostCharging", superBoostCharging);
+        tag.putLong("superBoostChargeStart", superBoostChargeStart);
 
         tag.putBoolean("solarCharging", isSolarCharging);
         tag.putFloat("solarCharge", solarCharge);
@@ -507,6 +515,8 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         superBoostPhaseProgress = tag.getFloat("superBoostPhaseProgress");
         superBoostCinematic = tag.getBoolean("superBoostCinematic");
         superBoostCinematicTimer = tag.getInt("superBoostCinematicTimer");
+        superBoostCharging = tag.getBoolean("superBoostCharging");
+        superBoostChargeStart = tag.getLong("superBoostChargeStart");
 
         isSolarCharging = tag.getBoolean("solarCharging");
         solarCharge = tag.getFloat("solarCharge");

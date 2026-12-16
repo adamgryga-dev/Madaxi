@@ -1,68 +1,38 @@
 package com.madaxi.superman.common.network;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.PacketDistributor;
 
 public class ClientFlightInputPacket {
-    public final float yaw;
-    public final float pitch;
-    public final boolean forward;
-    public final boolean backward;
-    public final boolean left;
-    public final boolean right;
-    public final boolean up;
-    public final boolean down;
-    public final boolean boost;
-    public final boolean rollLeft;
-    public final boolean rollRight;
-    public final boolean flipForward;
-    public final boolean flipBackward;
-    public final boolean barrelRoll;
+    public final Vec3 moveInput;
+    public final boolean jumpPressed;
+    public final boolean sprintPressed;
+    public final com.madaxi.superman.common.flight.FlightController.FlightState flightState;
 
-    public ClientFlightInputPacket(float yaw, float pitch, boolean forward, boolean backward, boolean left, boolean right,
-                                   boolean up, boolean down, boolean boost, boolean rollLeft, boolean rollRight,
-                                   boolean flipForward, boolean flipBackward, boolean barrelRoll) {
-        this.yaw = yaw;
-        this.pitch = pitch;
-        this.forward = forward;
-        this.backward = backward;
-        this.left = left;
-        this.right = right;
-        this.up = up;
-        this.down = down;
-        this.boost = boost;
-        this.rollLeft = rollLeft;
-        this.rollRight = rollRight;
-        this.flipForward = flipForward;
-        this.flipBackward = flipBackward;
-        this.barrelRoll = barrelRoll;
+    public ClientFlightInputPacket(Vec3 moveInput, boolean jumpPressed, boolean sprintPressed,
+                                   com.madaxi.superman.common.flight.FlightController.FlightState flightState) {
+        this.moveInput = moveInput;
+        this.jumpPressed = jumpPressed;
+        this.sprintPressed = sprintPressed;
+        this.flightState = flightState;
     }
 
     public static void encode(ClientFlightInputPacket packet, FriendlyByteBuf buf) {
-        buf.writeFloat(packet.yaw);
-        buf.writeFloat(packet.pitch);
-        buf.writeBoolean(packet.forward);
-        buf.writeBoolean(packet.backward);
-        buf.writeBoolean(packet.left);
-        buf.writeBoolean(packet.right);
-        buf.writeBoolean(packet.up);
-        buf.writeBoolean(packet.down);
-        buf.writeBoolean(packet.boost);
-        buf.writeBoolean(packet.rollLeft);
-        buf.writeBoolean(packet.rollRight);
-        buf.writeBoolean(packet.flipForward);
-        buf.writeBoolean(packet.flipBackward);
-        buf.writeBoolean(packet.barrelRoll);
+        buf.writeDouble(packet.moveInput.x);
+        buf.writeDouble(packet.moveInput.y);
+        buf.writeDouble(packet.moveInput.z);
+        buf.writeBoolean(packet.jumpPressed);
+        buf.writeBoolean(packet.sprintPressed);
+        buf.writeEnum(packet.flightState);
     }
 
     public static ClientFlightInputPacket decode(FriendlyByteBuf buf) {
         return new ClientFlightInputPacket(
-            buf.readFloat(), buf.readFloat(),
-            buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-            buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-            buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-            buf.readBoolean(), buf.readBoolean()
+            new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()),
+            buf.readBoolean(),
+            buf.readBoolean(),
+            buf.readEnum(com.madaxi.superman.common.flight.FlightController.FlightState.class)
         );
     }
 
