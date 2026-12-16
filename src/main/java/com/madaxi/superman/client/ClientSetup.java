@@ -5,6 +5,18 @@ import com.madaxi.superman.client.model.SupermanModel;
 import com.madaxi.superman.client.renderer.SupermanRenderer;
 import com.madaxi.superman.common.capability.SupermanCapabilities;
 import com.madaxi.superman.common.capability.SupermanData;
+import com.madaxi.superman.common.entity.npc.Citizen;
+import com.madaxi.superman.common.entity.npc.FortressRobot;
+import com.madaxi.superman.common.entity.npc.JorEl;
+import com.madaxi.superman.common.entity.npc.JorElHologram;
+import com.madaxi.superman.common.entity.npc.JonathanKent;
+import com.madaxi.superman.common.entity.npc.KryptonianCitizen;
+import com.madaxi.superman.common.entity.npc.Krypto;
+import com.madaxi.superman.common.entity.npc.LanaLang;
+import com.madaxi.superman.common.entity.npc.LaraLorVan;
+import com.madaxi.superman.common.entity.npc.LoisLane;
+import com.madaxi.superman.common.entity.npc.MarthaKent;
+import com.madaxi.superman.common.entity.vehicle.KryptonianSpacecraft;
 import com.madaxi.superman.init.ModDimensions;
 import com.madaxi.superman.init.ModEntities;
 import com.madaxi.superman.init.ModKeyBindings;
@@ -52,6 +64,15 @@ public class ClientSetup {
         // Register custom renderers for NPCs
         event.registerEntityRenderer(ModEntities.JONATHAN_KENT.get(), JonathanKentRenderer::new);
         event.registerEntityRenderer(ModEntities.MARTHA_KENT.get(), MarthaKentRenderer::new);
+        event.registerEntityRenderer(ModEntities.LOIS_LANE.get(), LoisLaneRenderer::new);
+        event.registerEntityRenderer(ModEntities.LANA_LANG.get(), LanaLangRenderer::new);
+        event.registerEntityRenderer(ModEntities.CITIZEN.get(), CitizenRenderer::new);
+        event.registerEntityRenderer(ModEntities.KRYPTO.get(), KryptoRenderer::new);
+        event.registerEntityRenderer(ModEntities.FORTRESS_ROBOT.get(), FortressRobotRenderer::new);
+        event.registerEntityRenderer(ModEntities.JOR_EL_HOLOGRAM.get(), JorElHologramRenderer::new);
+        event.registerEntityRenderer(ModEntities.KRYPTONIAN_CITIZEN.get(), KryptonianCitizenRenderer::new);
+        event.registerEntityRenderer(ModEntities.JOR_EL.get(), JorElRenderer::new);
+        event.registerEntityRenderer(ModEntities.LARA_LOR_VAN.get(), LaraLorVanRenderer::new);
         event.registerEntityRenderer(ModEntities.KRYPTONIAN_SPACECRAFT.get(), KryptonianSpacecraftRenderer::new);
     }
 
@@ -135,6 +156,105 @@ public class ClientSetup {
         @Override
         public ResourceLocation getTextureLocation(com.madaxi.superman.common.entity.vehicle.KryptonianSpacecraft entity) {
             return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/kryptonian_spacecraft.png");
+        }
+    }
+
+    public static class LoisLaneRenderer extends LivingEntityRenderer<LoisLane, HumanoidModel<LoisLane>> {
+        public LoisLaneRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(LoisLane entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/lois_lane.png");
+        }
+    }
+
+    public static class LanaLangRenderer extends LivingEntityRenderer<LanaLang, HumanoidModel<LanaLang>> {
+        public LanaLangRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(LanaLang entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/lana_lang.png");
+        }
+    }
+
+    public static class CitizenRenderer extends LivingEntityRenderer<Citizen, HumanoidModel<Citizen>> {
+        public CitizenRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Citizen entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/citizen.png");
+        }
+    }
+
+    public static class KryptoRenderer extends LivingEntityRenderer<Krypto, HumanoidModel<Krypto>> {
+        public KryptoRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Krypto entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/krypto.png");
+        }
+    }
+
+    public static class FortressRobotRenderer extends LivingEntityRenderer<FortressRobot, HumanoidModel<FortressRobot>> {
+        public FortressRobotRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(FortressRobot entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/fortress_robot.png");
+        }
+    }
+
+    public static class JorElHologramRenderer extends LivingEntityRenderer<JorElHologram, HumanoidModel<JorElHologram>> {
+        public JorElHologramRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(JorElHologram entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/jor_el_hologram.png");
+        }
+    }
+
+    public static class KryptonianCitizenRenderer extends LivingEntityRenderer<KryptonianCitizen, HumanoidModel<KryptonianCitizen>> {
+        public KryptonianCitizenRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(KryptonianCitizen entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/kryptonian_citizen.png");
+        }
+    }
+
+    public static class JorElRenderer extends LivingEntityRenderer<JorEl, HumanoidModel<JorEl>> {
+        public JorElRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(JorEl entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/jor_el.png");
+        }
+    }
+
+    public static class LaraLorVanRenderer extends LivingEntityRenderer<LaraLorVan, HumanoidModel<LaraLorVan>> {
+        public LaraLorVanRenderer(EntityRendererProvider.Context context) {
+            super(context, new HumanoidModel<>(context.bakeLayer(HumanoidModel.createBodyLayer())), 0.5f);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(LaraLorVan entity) {
+            return new ResourceLocation(SupermanMod.MOD_ID, "textures/entity/lara_lor_van.png");
         }
     }
 }

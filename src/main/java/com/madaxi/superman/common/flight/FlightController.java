@@ -48,6 +48,23 @@ public class FlightController {
     private static int superBoostPhase = 0;
     private static int superBoostTimer = 0;
     private static final int[] PHASE_DURATIONS = {20, 20, 15, 5}; // Phase 1-4 in ticks (Phase 5 is cinematic)
+
+    public static void init() {
+        // Initialize flight controller
+        currentState = FlightState.GROUNDED;
+        flightTicks = 0;
+        flightVelocity = Vec3.ZERO;
+        pitch = 0;
+        yaw = 0;
+        superBoostPhase = 0;
+        superBoostTimer = 0;
+        cinematicCameraActive = false;
+        cinematicCameraPos = Vec3.ZERO;
+        cinematicTargetPos = Vec3.ZERO;
+        cinematicYaw = 0;
+        cinematicPitch = 0;
+        SupermanMod.LOGGER.info("FlightController initialized");
+    }
     private static final int CINEMATIC_DURATION = 40; // 2 seconds = 40 ticks
     
     // Cinematic camera fields
