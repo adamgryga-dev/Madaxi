@@ -66,6 +66,7 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     private float flightAcceleration = 0.5f;
     private float flightYaw = 0.0f;
     private float flightPitch = 0.0f;
+    private boolean canFly = false;
     private boolean isChargingBoost = false;
     private int boostChargeTime = 0;
     private int maxBoostChargeTime = 60; // 3 seconds at 20 ticks
@@ -74,6 +75,10 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     private int maxSuperBoostDuration = 200; // 10 seconds
     private float superBoostCooldown = 0.0f;
     private float maxSuperBoostCooldown = 30.0f; // 30 seconds
+    // Super Boost phases
+    private int superBoostPhase = 0;
+    private float superBoostPhaseProgress = 0.0f;
+    private boolean superBoostCinematic = false;
 
     // Solar Charging
     private boolean isSolarCharging = false;
@@ -222,6 +227,14 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
     public float getSuperBoostCooldown() { return superBoostCooldown; }
     public void setSuperBoostCooldown(float cooldown) { this.superBoostCooldown = cooldown; }
     public float getMaxSuperBoostCooldown() { return maxSuperBoostCooldown; }
+    public boolean canFly() { return canFly; }
+    public void setCanFly(boolean canFly) { this.canFly = canFly; }
+    public int getSuperBoostPhase() { return superBoostPhase; }
+    public void setSuperBoostPhase(int phase) { this.superBoostPhase = phase; }
+    public float getSuperBoostPhaseProgress() { return superBoostPhaseProgress; }
+    public void setSuperBoostPhaseProgress(float progress) { this.superBoostPhaseProgress = progress; }
+    public boolean isSuperBoostCinematic() { return superBoostCinematic; }
+    public void setSuperBoostCinematic(boolean cinematic) { this.superBoostCinematic = cinematic; }
 
     // Solar Charging
     public boolean isSolarCharging() { return isSolarCharging; }
@@ -364,6 +377,10 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         tag.putInt("maxSuperBoostDuration", maxSuperBoostDuration);
         tag.putFloat("superBoostCooldown", superBoostCooldown);
         tag.putFloat("maxSuperBoostCooldown", maxSuperBoostCooldown);
+        tag.putBoolean("canFly", canFly);
+        tag.putInt("superBoostPhase", superBoostPhase);
+        tag.putFloat("superBoostPhaseProgress", superBoostPhaseProgress);
+        tag.putBoolean("superBoostCinematic", superBoostCinematic);
 
         tag.putBoolean("solarCharging", isSolarCharging);
         tag.putFloat("solarCharge", solarCharge);
@@ -465,6 +482,10 @@ public class SupermanData implements INBTSerializable<CompoundTag> {
         maxSuperBoostDuration = tag.getInt("maxSuperBoostDuration");
         superBoostCooldown = tag.getFloat("superBoostCooldown");
         maxSuperBoostCooldown = tag.getFloat("maxSuperBoostCooldown");
+        canFly = tag.getBoolean("canFly");
+        superBoostPhase = tag.getInt("superBoostPhase");
+        superBoostPhaseProgress = tag.getFloat("superBoostPhaseProgress");
+        superBoostCinematic = tag.getBoolean("superBoostCinematic");
 
         isSolarCharging = tag.getBoolean("solarCharging");
         solarCharge = tag.getFloat("solarCharge");

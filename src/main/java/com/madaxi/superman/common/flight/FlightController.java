@@ -1,6 +1,7 @@
 package com.madaxi.superman.common.flight;
 
 import com.madaxi.superman.SupermanMod;
+import com.madaxi.superman.client.CinematicCamera;
 import com.madaxi.superman.common.capability.SupermanCapabilities;
 import com.madaxi.superman.common.capability.SupermanData;
 import com.madaxi.superman.common.network.ClientFlightInputPacket;
@@ -43,14 +44,8 @@ public class FlightController {
     // Super Boost fields
     private static int superBoostPhase = 0;
     private static int superBoostTimer = 0;
-    private static final int[] PHASE_DURATIONS = {20, 20, 15, 5, 40}; // Phase 1-5 in ticks
-    private static boolean cinematicCameraActive = false;
-    private static int cinematicTimer = 0;
+    private static final int[] PHASE_DURATIONS = {20, 20, 15, 5}; // Phase 1-4 in ticks (Phase 5 is cinematic)
     private static final int CINEMATIC_DURATION = 40; // 2 seconds = 40 ticks
-    private static Vec3 cinematicCameraPos = Vec3.ZERO;
-    private static Vec3 cinematicTargetPos = Vec3.ZERO;
-    private static float cinematicYaw = 0;
-    private static float cinematicPitch = 0;
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -305,10 +300,8 @@ public class FlightController {
 
     private static void startCinematicCamera(LocalPlayer player) {
         currentState = FlightState.SUPER_BOOST_CINEMATIC;
-        cinematicCameraActive = true;
-        cinematicTimer = 0;
         
-        // Position camera behind and slightly above Superman
+        // Position camera behind and slightly above Superman for dramatic view
         float yawRad = Mth.DEG_TO_RAD * player.getYRot();
         float pitchRad = Mth.DEG_TO_RAD * -player.getXRot();
         
@@ -320,10 +313,15 @@ public class FlightController {
         
         Vec3 rightDir = new Vec3(-Mth.sin(yawRad + Mth.HALF_PI), 0, Mth.cos(yawRad + Mth.HALF_PI));
         
-        cinematicCameraPos = player.position().add(lookDir.scale(-8)).add(0, 3, 0).add(rightDir.scale(2));
-        cinematicTargetPos = player.position().add(lookDir.scale(5));
-        cinematicYaw = player.getYRot() + 180;
-        cinematicPitch = 10;
+        Vec3 cameraPos = player.position().add(lookDir.scale(-10)).add(0, 4, 0).add(rightDir.scale(3));
+        Vec3 targetPos = player.position().add(lookDir.scale(5)).add(0, 1.6, 0);
+        
+        // Start the cinematic camera system (2 seconds = 40 ticks)
+        CinematicCamera.startCinematic(cameraPos, targetPos, player.getYRot() + 180, 15, CINEMATIC_DURATION);
+        
+        player.getCapability(SupermanCapabilities.SUPERMAN_DATA).ifPresent(data -> {
+            data.setSuperBoostCinematic(true);
+        });
     }
 
     private static void handleSuperBoostActive(LocalPlayer player, SupermanData data) {
@@ -335,35 +333,19 @@ public class FlightController {
     }
 
     private static void handleSuperBoostCinematic(LocalPlayer player, SupermanData data) {
-        cinematicTimer++;
-        
-        // Update camera to follow Superman
-        float progress = (float) cinematicTimer / CINEMATIC_DURATION;
-        
-        // Smooth camera movement
-        Vec3 targetPos = player.position().add(0, 1.6, 0);
-        cinematicCameraPos = cinematicCameraPos.lerp(targetPos.add(
-            -Mth.sin(Mth.DEG_TO_RAD * cinematicYaw) * 8,
-            3,
-            Mth.cos(Mth.DEG_TO_RAD * cinematicYaw) * 8
-        ), 0.05);
-        
-        cinematicTargetPos = targetPos;
-        
-        if (cinematicTimer >= CINEMATIC_DURATION) {
+        // Cinematic camera is handled by CinematicCamera class
+        // Just check if it's done
+        if (!CinematicCamera.isActive()) {
             endCinematicCamera(player, data);
         }
     }
 
     private static void endCinematicCamera(LocalPlayer player, SupermanData data) {
-        cinematicCameraActive = false;
-        cinematicTimer = 0;
+        CinematicCamera.endCinematic(player);
         currentState = FlightState.FLYING;
         data.setSuperBoostActive(false);
         data.setSuperBoostPhase(0);
-        
-        // Smooth transition back to player camera
-        // This would be handled by the camera system
+        data.setSuperBoostCinematic(false);
     }
 
     private static void updateSuperBoost(LocalPlayer player, SupermanData data) {
@@ -371,10 +353,7 @@ public class FlightController {
     }
 
     private static void updateCinematicCamera(LocalPlayer player) {
-        if (cinematicCameraActive) {
-            // Apply cinematic camera transform
-            // This would integrate with Minecraft's camera system
-        }
+        // Handled by CinematicCamera class via events
     }
 
     private static void spawnBoostParticles(LocalPlayer player) {
