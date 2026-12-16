@@ -67,6 +67,10 @@ public class ModSounds {
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "spacecraft_travel")));
     public static final RegistryObject<SoundEvent> LEVITATION_HUM = SOUNDS.register("levitation_hum",
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "levitation_hum")));
+    public static final RegistryObject<SoundEvent> LEVITATION_START = SOUNDS.register("levitation_start",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "levitation_start")));
+    public static final RegistryObject<SoundEvent> LEVITATION_END = SOUNDS.register("levitation_end",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "levitation_end")));
     public static final RegistryObject<SoundEvent> RAVINE_WIND = SOUNDS.register("ravine_wind",
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "ravine_wind")));
     public static final RegistryObject<SoundEvent> FIRST_FLIGHT_CATCH = SOUNDS.register("first_flight_catch",
@@ -107,6 +111,80 @@ public class ModSounds {
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "citizen_scream")));
     public static final RegistryObject<SoundEvent> CITIZEN_THANKS = SOUNDS.register("citizen_thanks",
         () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "citizen_thanks")));
+
+    // Jonathan Kent
+    public static final RegistryObject<SoundEvent> JONATHAN_KENT_AMBIENT = SOUNDS.register("jonathan_kent_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jonathan_kent_ambient")));
+    public static final RegistryObject<SoundEvent> JONATHAN_KENT_HURT = SOUNDS.register("jonathan_kent_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jonathan_kent_hurt")));
+    public static final RegistryObject<SoundEvent> JONATHAN_KENT_DEATH = SOUNDS.register("jonathan_kent_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jonathan_kent_death")));
+
+    // Martha Kent
+    public static final RegistryObject<SoundEvent> MARTHA_KENT_AMBIENT = SOUNDS.register("martha_kent_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "martha_kent_ambient")));
+    public static final RegistryObject<SoundEvent> MARTHA_KENT_HURT = SOUNDS.register("martha_kent_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "martha_kent_hurt")));
+    public static final RegistryObject<SoundEvent> MARTHA_KENT_DEATH = SOUNDS.register("martha_kent_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "martha_kent_death")));
+
+    // Lois Lane
+    public static final RegistryObject<SoundEvent> LOIS_LANE_AMBIENT = SOUNDS.register("lois_lane_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lois_lane_ambient")));
+    public static final RegistryObject<SoundEvent> LOIS_LANE_HURT = SOUNDS.register("lois_lane_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lois_lane_hurt")));
+    public static final RegistryObject<SoundEvent> LOIS_LANE_DEATH = SOUNDS.register("lois_lane_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lois_lane_death")));
+
+    // Lana Lang
+    public static final RegistryObject<SoundEvent> LANA_LANG_AMBIENT = SOUNDS.register("lana_lang_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lana_lang_ambient")));
+    public static final RegistryObject<SoundEvent> LANA_LANG_HURT = SOUNDS.register("lana_lang_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lana_lang_hurt")));
+    public static final RegistryObject<SoundEvent> LANA_LANG_DEATH = SOUNDS.register("lana_lang_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lana_lang_death")));
+
+    // Citizen
+    public static final RegistryObject<SoundEvent> CITIZEN_AMBIENT = SOUNDS.register("citizen_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "citizen_ambient")));
+    public static final RegistryObject<SoundEvent> CITIZEN_HURT = SOUNDS.register("citizen_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "citizen_hurt")));
+    public static final RegistryObject<SoundEvent> CITIZEN_DEATH = SOUNDS.register("citizen_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "citizen_death")));
+
+    // Kryptonian Citizen
+    public static final RegistryObject<SoundEvent> KRYPTONIAN_CITIZEN_AMBIENT = SOUNDS.register("kryptonian_citizen_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "kryptonian_citizen_ambient")));
+    public static final RegistryObject<SoundEvent> KRYPTONIAN_CITIZEN_HURT = SOUNDS.register("kryptonian_citizen_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "kryptonian_citizen_hurt")));
+    public static final RegistryObject<SoundEvent> KRYPTONIAN_CITIZEN_DEATH = SOUNDS.register("kryptonian_citizen_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "kryptonian_citizen_death")));
+
+    // Jor-El Hologram
+    public static final RegistryObject<SoundEvent> JOR_EL_HOLOGRAM_AMBIENT = SOUNDS.register("jor_el_hologram_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jor_el_hologram_ambient")));
+    public static final RegistryObject<SoundEvent> JOR_EL_HOLOGRAM_SPEAK = SOUNDS.register("jor_el_hologram_speak",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jor_el_hologram_speak")));
+
+    // Jor-El
+    public static final RegistryObject<SoundEvent> JOR_EL_AMBIENT = SOUNDS.register("jor_el_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jor_el_ambient")));
+    public static final RegistryObject<SoundEvent> JOR_EL_SPEAK = SOUNDS.register("jor_el_speak",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "jor_el_speak")));
+
+    // Lara Lor-Van
+    public static final RegistryObject<SoundEvent> LARA_LOR_VAN_AMBIENT = SOUNDS.register("lara_lor_van_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lara_lor_van_ambient")));
+    public static final RegistryObject<SoundEvent> LARA_LOR_VAN_SPEAK = SOUNDS.register("lara_lor_van_speak",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "lara_lor_van_speak")));
+
+    // Fortress Robot
+    public static final RegistryObject<SoundEvent> FORTRESS_ROBOT_AMBIENT = SOUNDS.register("fortress_robot_ambient",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "fortress_robot_ambient")));
+    public static final RegistryObject<SoundEvent> FORTRESS_ROBOT_HURT = SOUNDS.register("fortress_robot_hurt",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "fortress_robot_hurt")));
+    public static final RegistryObject<SoundEvent> FORTRESS_ROBOT_DEATH = SOUNDS.register("fortress_robot_death",
+        () -> new SoundEvent(new net.minecraft.resources.ResourceLocation(SupermanMod.MOD_ID, "fortress_robot_death")));
 
     // Krypto
     public static final RegistryObject<SoundEvent> KRYPTO_BARK = SOUNDS.register("krypto_bark",
